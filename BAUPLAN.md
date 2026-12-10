@@ -91,3 +91,18 @@ Bild-Upload-Suche wie im Original: Bild auf w × h mit schwarzem Rand einpassen 
 ## Arbeitsweise
 
 Bauen und Testen über den Xcode-MCP auf Christians Mac, damit er in Xcode zusehen kann.
+
+## Stand (10.12.2026)
+
+Fertig und getestet:
+- Xcode-Projekt per XcodeGen (`project.yml`), Schemata je Ziel; alle Ziele bauen. Tests laufen über das Paket-Schema `BabelCore` (das Schema `BabelCoreTests` in `project.yml` ist ohne Test-Aktion und kann entfallen).
+- Bibliotheks-Kern: kompiliert, 16 Tests grün (BabelNumber, Permutation, Adressen, Hexagon-Umrechnung, Suche exakt/mit Zufall, Titelsuche, Blättern). Erkenntnis: Das letzte Hexagon der Bibliothek ist unvollständig, weil 29^3200 kein Vielfaches von 262 400 ist.
+- Galerie-Kern (`Sources/BabelCore/Gallery`): Formate, IDs, encode/decode, Blättern, eigene Seed-Tabellen (Seed "GALERIE"), Importer, Bild einpassen, PNG. 11 Tests grün, inklusive aller Original-Testvektoren nach Import.
+- Importer: Der Minifier schreibt Schlüssel wie 1000 als `1e3`; der Parser versteht das. `babel galerie import-tabellen` legt `~/Library/Application Support/BabelSuite/gallery-original-tables.json` an (nie ins Repo).
+- TUI `babel`: alle Unterbefehle aus dem Plan plus `zufall` und `galerie png`; interaktive Modi für Bibliothek und Galerie (Rohmodus, Halbblöcke in Truecolor). Nicht-interaktive Befehle geprüft, die interaktiven Modi noch nicht von Hand durchgespielt.
+
+Als Nächstes:
+1. Interaktive TUI kurz im echten Terminal durchspielen.
+2. Bibliothek-App (SwiftUI) laut Abschnitt Frontends.
+3. Galerie-App (SwiftUI) inklusive Import-Knopf und Tabellenquelle.
+4. Bildschirmschoner BibliothekSaver und GalerieSaver (derzeit leere `ScreenSaverView`-Platzhalter).
