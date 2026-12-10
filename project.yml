@@ -19,6 +19,7 @@ packages:
 fileGroups:
   - BAUPLAN.md
   - project.yml
+  - BabelSuite.xctestplan
 targets:
   Bibliothek:
     scheme: {}
@@ -110,5 +111,7 @@ schemes:
       targets:
         Bibliothek: [test]
     test:
-      testTargets:
-        - package: BabelCore/BabelCoreTests
+      # XcodeGen übernimmt Paket-Testziele nicht direkt, daher über einen Testplan.
+      testPlans:
+        - path: BabelSuite.xctestplan
+          defaultPlan: true

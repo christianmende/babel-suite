@@ -95,14 +95,14 @@ Bauen und Testen über den Xcode-MCP auf Christians Mac, damit er in Xcode zuseh
 ## Stand (10.12.2026)
 
 Fertig und getestet:
-- Xcode-Projekt per XcodeGen (`project.yml`), Schemata je Ziel; alle Ziele bauen. Tests laufen über das Paket-Schema `BabelCore` (das Schema `BabelCoreTests` in `project.yml` ist ohne Test-Aktion und kann entfallen).
+- Xcode-Projekt per XcodeGen (`project.yml`), Schemata je Ziel; alle Ziele bauen. Tests laufen über das Schema `BabelCoreTests` mit dem Testplan `BabelSuite.xctestplan` (XcodeGen übernimmt Paket-Testziele nicht direkt in `testTargets`, deshalb der Testplan). 27 Tests grün.
 - Bibliotheks-Kern: kompiliert, 16 Tests grün (BabelNumber, Permutation, Adressen, Hexagon-Umrechnung, Suche exakt/mit Zufall, Titelsuche, Blättern). Erkenntnis: Das letzte Hexagon der Bibliothek ist unvollständig, weil 29^3200 kein Vielfaches von 262 400 ist.
 - Galerie-Kern (`Sources/BabelCore/Gallery`): Formate, IDs, encode/decode, Blättern, eigene Seed-Tabellen (Seed "GALERIE"), Importer, Bild einpassen, PNG. 11 Tests grün, inklusive aller Original-Testvektoren nach Import.
 - Importer: Der Minifier schreibt Schlüssel wie 1000 als `1e3`; der Parser versteht das. `babel galerie import-tabellen` legt `~/Library/Application Support/BabelSuite/gallery-original-tables.json` an (nie ins Repo).
+- Bibliothek-App (`Apps/Bibliothek`): Fenster mit Bandtitel, gekürzter Adresse und Seite 40 × 80 in Monospace (Text auswählbar), untere Leiste mit Wand/Regal/Band/Seite, Werkzeugleiste und Menü „Navigation“ (⌘← ⌘→ blättern, ⌘R Zufall, ⌘L Gehe zu, ⌘F Suchen), Adresse kopieren (⇧⌘C), Seite kopieren (⌥⌘C). Gehe-zu-Blatt: ganze Adresse einfügen oder Hexagon und Ort einzeln. Suche: Text inmitten von Zufall, Seite nur mit diesem Text, Bandtitel; Fundstelle bzw. Titel gelb hervorgehoben; Zeichenzähler nach Normalisierung. Einstellungen (⌘,): Seed als Text bis 8 Zeichen oder `0x…`, Runden 1–10. Alle Rechnungen laufen in `Task.detached`, die letzte Adresse wird gemerkt.
 - TUI `babel`: alle Unterbefehle aus dem Plan plus `zufall` und `galerie png`; interaktive Modi für Bibliothek und Galerie (Rohmodus, Halbblöcke in Truecolor). Nicht-interaktive Befehle geprüft, die interaktiven Modi noch nicht von Hand durchgespielt.
 
 Als Nächstes:
-1. Interaktive TUI kurz im echten Terminal durchspielen.
-2. Bibliothek-App (SwiftUI) laut Abschnitt Frontends.
-3. Galerie-App (SwiftUI) inklusive Import-Knopf und Tabellenquelle.
-4. Bildschirmschoner BibliothekSaver und GalerieSaver (derzeit leere `ScreenSaverView`-Platzhalter).
+1. Galerie-App (SwiftUI) inklusive Import-Knopf und Tabellenquelle.
+2. Bildschirmschoner BibliothekSaver und GalerieSaver (derzeit leere `ScreenSaverView`-Platzhalter).
+3. Interaktive TUI kurz im echten Terminal durchspielen.
