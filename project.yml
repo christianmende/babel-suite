@@ -1,0 +1,114 @@
+name: BabelSuite
+options:
+  bundleIdPrefix: de.babelsuite
+  deploymentTarget:
+    macOS: "13.0"
+  developmentLanguage: de
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_STYLE: Manual
+    DEVELOPMENT_TEAM: ""
+    MACOSX_DEPLOYMENT_TARGET: "13.0"
+    ENABLE_HARDENED_RUNTIME: NO
+packages:
+  BabelCore:
+    path: Packages/BabelCore
+fileGroups:
+  - BAUPLAN.md
+  - project.yml
+targets:
+  Bibliothek:
+    scheme: {}
+    type: application
+    platform: macOS
+    sources: [Apps/Bibliothek]
+    dependencies:
+      - package: BabelCore
+        product: BabelCore
+    info:
+      path: Apps/Bibliothek/Info.plist
+      properties:
+        CFBundleDisplayName: Bibliothek von Babel
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.entertainment
+        NSHumanReadableCopyright: Babel-Suite
+    settings:
+      base:
+        PRODUCT_NAME: Bibliothek
+        PRODUCT_BUNDLE_IDENTIFIER: de.babelsuite.bibliothek
+  Galerie:
+    scheme: {}
+    type: application
+    platform: macOS
+    sources: [Apps/Galerie]
+    dependencies:
+      - package: BabelCore
+        product: BabelCore
+    info:
+      path: Apps/Galerie/Info.plist
+      properties:
+        CFBundleDisplayName: Galerie von Babel
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        LSApplicationCategoryType: public.app-category.entertainment
+        NSHumanReadableCopyright: Babel-Suite
+    settings:
+      base:
+        PRODUCT_NAME: Galerie
+        PRODUCT_BUNDLE_IDENTIFIER: de.babelsuite.galerie
+  BibliothekSaver:
+    scheme: {}
+    type: bundle
+    platform: macOS
+    sources: [Savers/BibliothekSaver]
+    dependencies:
+      - package: BabelCore
+        product: BabelCore
+      - sdk: ScreenSaver.framework
+    info:
+      path: Savers/BibliothekSaver/Info.plist
+      properties:
+        CFBundleDisplayName: Bibliothek von Babel
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSPrincipalClass: BibliothekSaverView
+    settings:
+      base:
+        PRODUCT_NAME: Bibliothek von Babel
+        PRODUCT_BUNDLE_IDENTIFIER: de.babelsuite.saver.bibliothek
+        WRAPPER_EXTENSION: saver
+        INSTALL_PATH: $(HOME)/Library/Screen Savers
+  GalerieSaver:
+    scheme: {}
+    type: bundle
+    platform: macOS
+    sources: [Savers/GalerieSaver]
+    dependencies:
+      - package: BabelCore
+        product: BabelCore
+      - sdk: ScreenSaver.framework
+    info:
+      path: Savers/GalerieSaver/Info.plist
+      properties:
+        CFBundleDisplayName: Galerie von Babel
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSPrincipalClass: GalerieSaverView
+    settings:
+      base:
+        PRODUCT_NAME: Galerie von Babel
+        PRODUCT_BUNDLE_IDENTIFIER: de.babelsuite.saver.galerie
+        WRAPPER_EXTENSION: saver
+        INSTALL_PATH: $(HOME)/Library/Screen Savers
+schemes:
+  BabelCoreTests:
+    build:
+      targets:
+        Bibliothek: [test]
+    test:
+      testTargets:
+        - package: BabelCore/BabelCoreTests
